@@ -1,6 +1,6 @@
 # Small Sharp Tools
 
-Source for [www.smallsharptools.com](https://www.smallsharptools.com/), a single static page showcasing Mac apps, web tools, games, LED builds and agent skills by Brennan Stehling.
+Source for [www.smallsharptools.com](https://www.smallsharptools.com/), a single static page showcasing Mac apps, voice servers, web tools, games, LED builds and agent skills by Brennan Stehling.
 
 ## Structure
 

@@ -4,9 +4,9 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Small Sharp Tools</title>
-<meta name="description" content="Mac apps, web tools, games, LED builds and agent skills by Brennan Stehling.">
+<meta name="description" content="Mac apps, voice servers, web tools, games, LED builds and agent skills by Brennan Stehling.">
 <meta property="og:title" content="Small Sharp Tools">
-<meta property="og:description" content="Mac apps, web tools, games, LED builds and agent skills by Brennan Stehling.">
+<meta property="og:description" content="Mac apps, voice servers, web tools, games, LED builds and agent skills by Brennan Stehling.">
 <meta property="og:url" content="https://www.smallsharptools.com/">
 <meta property="og:image" content="https://www.smallsharptools.com/images/parallax.jpg">
 <link rel="canonical" href="https://www.smallsharptools.com/">
@@ -69,12 +69,16 @@ section h2 {
 .grid { display: grid; gap: 20px; grid-template-columns: repeat(auto-fill, minmax(min(300px, 100%), 1fr)); }
 .grid.two { grid-template-columns: repeat(auto-fill, minmax(min(420px, 100%), 1fr)); }
 
+.grid.one { grid-template-columns: minmax(0, 1fr); }
+
 .card {
   background: var(--surface); border: 1px solid var(--line); border-radius: 14px;
   box-shadow: var(--shadow); overflow: hidden; display: flex; flex-direction: column;
 }
 .card .shot { background: var(--line); }
 .card .shot img { width: 100%; height: auto; aspect-ratio: 1200 / 630; object-fit: cover; display: block; }
+.card .shot.pair { display: grid; grid-template-columns: 1fr 1fr; }
+.card .shot.wide img { aspect-ratio: 2400 / 630; object-position: 50% 39%; }
 .card .body { padding: 20px 22px 22px; display: flex; flex-direction: column; gap: 10px; flex: 1; }
 .icons { display: flex; gap: 10px; }
 .icons img { width: 64px; height: 64px; border-radius: 14px; display: block; }
@@ -103,6 +107,8 @@ footer.site .wrap { border-top: 1px solid var(--line); padding-top: 24px; displa
   .wrap { padding: 0 16px; }
   header.site { padding: 48px 0 24px; }
   .grid { grid-template-columns: 1fr; }
+  .card .shot.pair { grid-template-columns: 1fr; }
+  .card .shot.wide img { aspect-ratio: 3 / 1; }
 }
 </style>
 </head>
@@ -115,8 +121,9 @@ footer.site .wrap { border-top: 1px solid var(--line); padding-top: 24px; displa
       Small Sharp Tools
     </div>
     <h1>Small tools that do one thing well.</h1>
-    <p class="lede">Mac apps, web tools, games, LED builds and agent skills by Brennan Stehling.</p>
+    <p class="lede">Mac apps, voice servers, web tools, games, LED builds and agent skills by Brennan Stehling.</p>
     <nav class="sections" aria-label="Sections">
+      <a href="#featured">Featured</a>
       <a href="#mac">Mac apps</a>
       <a href="#web">Web</a>
       <a href="#games">Games and System 1</a>
@@ -128,31 +135,62 @@ footer.site .wrap { border-top: 1px solid var(--line); padding-top: 24px; displa
 
 <main>
 
-<section id="mac">
+<section id="featured">
   <div class="wrap">
-    <h2>Mac apps</h2>
-    <div class="grid two">
+    <h2>Featured</h2>
+    <div class="grid one">
 
       <article class="card">
+        <div class="shot wide"><img src="images/batty-belfry.jpg" alt="A neon terminal window split into four panes, with glowing bats flying between it and a bell tower"></div>
         <div class="body">
-          <div class="icons"><img src="images/batty-icon.png" alt="Batty icon"></div>
-          <h3>Batty</h3>
-          <p>A native macOS terminal multiplexer built on libghostty: sessions, panes, tabs and a single feed of every bell.</p>
+          <h3>Batty and Belfry</h3>
+          <p>Batty is a native macOS terminal multiplexer built on libghostty: sessions, panes, tabs and a single feed of every bell. Belfry is its companion server for remote terminals: connect to another Mac or a Linux machine, disconnect, and reconnect later to find your shells still running.</p>
           <div class="links">
-            <a href="https://batty.sstools.co/">Website</a>
-            <a href="https://github.com/brennanMKE/Batty">GitHub</a>
+            <a href="https://batty.sstools.co/">Batty</a>
+            <a href="https://belfry.sstools.co/">Belfry</a>
+            <a href="https://github.com/brennanMKE/Batty">Batty on GitHub</a>
+            <a href="https://github.com/brennanMKE/Belfry">Belfry on GitHub</a>
           </div>
         </div>
       </article>
 
       <article class="card">
+        <div class="shot pair">
+          <img src="images/earshot.jpg" alt="A green studio microphone between an audio waveform and lines of transcript">
+          <img src="images/mouthpiece.jpg" alt="Lines of text entering a green loudspeaker and leaving as an audio waveform">
+        </div>
         <div class="body">
-          <div class="icons"><img src="images/roadie-icon.png" alt="Roadie icon"></div>
-          <h3>Roadie</h3>
-          <p>A music player for macOS that wears classic Winamp 2.x skins and plays the songs in your music folder.</p>
+          <h3>Earshot and Mouthpiece</h3>
+          <p>Two small servers for Apple Silicon that let your own apps listen and speak, with models that run on your Mac instead of in the cloud. Earshot listens: send it an audio clip, such as a voice message, and Whisper turns it into text. Mouthpiece speaks: send it text and get back speech in English or Korean, in a computer-generated voice.</p>
           <div class="links">
-            <a href="https://roadie.sstools.co/">Website</a>
-            <a href="https://github.com/brennanMKE/Roadie">GitHub</a>
+            <a href="https://earshot.sstools.co/">Earshot</a>
+            <a href="https://github.com/brennanMKE/Earshot">Earshot on GitHub</a>
+            <a href="https://github.com/brennanMKE/Mouthpiece">Mouthpiece on GitHub</a>
+          </div>
+        </div>
+      </article>
+
+    </div>
+  </div>
+</section>
+
+<section id="mac">
+  <div class="wrap">
+    <h2>Mac apps</h2>
+    <div class="grid">
+
+      <article class="card">
+        <div class="body">
+          <div class="icons">
+            <img src="images/roadie-icon.png" alt="Roadie icon">
+            <img src="images/rangerradio-icon.png" alt="Ranger Radio icon">
+          </div>
+          <h3>Roadie and Ranger Radio</h3>
+          <p>Two ways to play music. Roadie is a Mac player for your own music files that wears classic Winamp 2.x skins. Ranger Radio plays Internet radio stations on the speakers in the room, through a Raspberry Pi on your network. It runs on macOS, Windows and Raspberry Pi.</p>
+          <div class="links">
+            <a href="https://roadie.sstools.co/">Roadie</a>
+            <a href="https://github.com/brennanMKE/Roadie">Roadie on GitHub</a>
+            <a href="https://github.com/brennanMKE/RangerRadio">Ranger Radio on GitHub</a>
           </div>
         </div>
       </article>
